@@ -107,7 +107,8 @@ button{font:inherit;color:inherit}
 .col{display:flex;flex-direction:column;gap:14px;animation:up 60s linear infinite;will-change:transform}
 .col.down{animation-name:down;animation-duration:70s}
 .wall:hover .col{animation-play-state:paused}
-.col img{width:100%;border-radius:14px;background:rgba(255,255,255,.08)}
+.col .wi{display:block;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06)}
+.col img{width:100%;transform:scale(1.12)} /* rogne les coins arrondis blancs incrustés dans certains visuels */
 @keyframes up{to{transform:translateY(-50%)}}
 @keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @media(max-width:900px){
@@ -972,11 +973,11 @@ $$('#menu a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');burger.setA
 
 /* HERO WALL */
 const COLS=[
- ['niya-fabric','pkg-dark-saffron','orium-phone','grandiose-emboss','vip-catalogue-cover','pkg-amlou'],
- ['niya-stationery','grandiose-gold','okko','niya-honey','pkg-premium','rollup-office'],
- ['grandiose-curtain','niya-insta','pkg-olive-premium','catalogue-cover','flyer-niall-creme','niya-tote'],
+ ['grandiose-emboss','pkg-dark-saffron','grandiose-curtain','niya-card','pkg-amlou'],
+ ['pkg-dark-argan','grandiose-gold','niya-tote','pkg-saffron','grandiose-satin'],
+ ['pkg-argan','grandiose-stories','grandiose-anatomy','niya-argan','vip-catalogue-cover'],
 ];
-$('#wall').innerHTML=COLS.map((c,i)=>{const imgs=c.map(n=>`<img src="${S+n}.jpg" alt="" decoding="async">`).join('');return `<div class="col${i%2?' down':''}">${imgs}${imgs}</div>`}).join('');
+$('#wall').innerHTML=COLS.map((c,i)=>{const imgs=c.map(n=>`<span class="wi"><img src="${S+n}.jpg" alt="" decoding="async"></span>`).join('');return `<div class="col${i%2?' down':''}">${imgs}${imgs}</div>`}).join('');
 
 /* SPLIT TITLES INTO WORDS (masked line reveal) */
 $$('.rt').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span style="transition-delay:${i*45}ms">${w}</span></span>`).join(' ')});
