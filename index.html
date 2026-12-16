@@ -603,6 +603,138 @@ footer{margin-top:clamp(56px,6vw,90px);border-top:1px solid rgba(255,255,255,.18
   .js .rt .w>span{transform:none}
   .stp h3{font-weight:600;color:var(--encre);transform:none}
 }
+
+/* ═════════════════ MOBILE (ajouts uniquement, le desktop n'est pas modifié) ═════════════════ */
+
+/* 1. CONFIGURATEUR : le récap reste collé en bas pendant toute la saisie */
+@media(max-width:900px){
+  /* .side ne forme plus de bloc : le récap et les contacts deviennent des enfants directs de .config,
+     le récap peut donc coller au bas de l'écran tant que le formulaire est visible */
+  .side{display:contents}
+  .config{gap:12px}
+  .recap{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));align-self:end}
+  .direct{margin-top:2px}
+  /* le champ qui reçoit le focus est remonté au-dessus du récap */
+  html{scroll-padding-bottom:170px}
+  /* pendant la saisie dans un champ texte, le récap se réduit aux deux boutons */
+  .config:has(.field:focus) .recap h3,.config:has(.field:focus) .recap .size{display:none}
+  .config:has(.field:focus) .recap .btn{margin-top:0}
+}
+
+@media(max-width:760px){
+  /* 5. RYTHME GÉNÉRAL */
+  .sec{padding:52px 0}
+  .sec.tight{padding:44px 0}
+  .end{padding-top:52px}
+  footer{margin-top:44px}
+  .sec-head{margin-bottom:24px;gap:12px}
+  .h2{font-size:clamp(1.9rem,8.4vw,2.4rem)}
+  .hero-txt{padding:104px 0 26px}
+  .wall{height:300px}
+  .proof{padding:34px 0}
+  .proof-in{gap:26px}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .lg{height:48px;padding:6px 8px;border-radius:12px}
+  .lg.miss .nm{font-size:13px}
+  .lg img{max-height:26px}
+
+  /* 2. CARROUSELS HORIZONTAUX (CSS pur, scroll-snap) */
+  .feat-list,.apps,.bento{
+    display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    margin:0 calc(var(--pad)*-1);padding:4px var(--pad) 14px;scroll-padding-inline:var(--pad);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .feat-list::-webkit-scrollbar,.apps::-webkit-scrollbar,.bento::-webkit-scrollbar{display:none}
+  .feat-list>.cs,.apps>.acard,.bento>.tile{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+
+  /* études de cas : une carte = capture + textes */
+  .feat-list .cs,.feat-list .cs:not(:first-child){display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .cs-media{box-shadow:0 20px 40px -28px rgba(21,19,17,.55)}
+  .cs-media img,.cs-media video,.feat-list .cs:not(:first-child) .cs-media img{aspect-ratio:16/10}
+  .cs-txt h3,.feat-list .cs:not(:first-child) h3{font-size:1.5rem;margin:4px 0 10px}
+  .cs-txt dl{margin-bottom:14px}
+  .cs-txt dd{font-size:14.5px}
+  .cs-txt .btn{min-height:44px}
+
+  /* applications */
+  .apps-wrap{margin-top:40px}
+  .acard .pinfo h3{font-size:1.05rem}
+
+  /* services : illustrations à hauteur fixe, bloc de code masqué */
+  .bento>.tile{grid-column:auto;grid-row:auto;padding:18px}
+  .tile:hover{transform:none}
+  .tile .art,.t-web .art,.t-soc .art,.t-print .art,.t-red .art{flex:none;height:170px;min-height:0}
+  .t-dev .code{display:none}
+  .devart{grid-template-columns:1fr}
+  .mini{min-height:0;height:100%}
+  .mini-body{gap:7px;padding:10px}
+  .m-hero{height:56px}
+  .phone{top:4px;bottom:-90px;width:150px;border-radius:26px;padding:7px}
+  .phone-in{border-radius:20px}
+  .type{font-size:1.6rem;min-height:0}
+  .t-red .art{justify-content:center}
+  .svc-more{margin-top:20px}
+
+  /* 3. IDENTITÉ, PRINT ET SOCIAL : 2 colonnes, Niya Food en tête */
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .pcard.big{grid-column:1/-1}
+  .pcover,.pcard.big .pcover{aspect-ratio:1/1;min-height:0;border-radius:14px}
+  .pcard.big .pcover{aspect-ratio:4/3}
+  .pcard{gap:8px}
+  .pinfo h3{font-size:.98rem;line-height:1.2}
+  .pinfo p,.popen{display:none}
+  .pmeta{left:8px;right:8px;bottom:8px}
+  .pcount{font-size:11.5px;padding:4px 9px}
+  /* 6 projets visibles + Niya = grille paire : on montre aussi le 7e tant que la liste est repliée */
+  .pgrid:not(.all-open) .pcard.extra:nth-child(7):not(.hide){display:flex}
+  .tab{min-height:44px}
+  .more-row{margin-top:22px}
+
+  /* 4. LE DUO */
+  .mf-txt{font-size:1.75rem;line-height:1.15}
+  .duo .wrap{gap:28px}
+  .duo-people{grid-template-columns:1fr;gap:22px}
+  .person .photo{aspect-ratio:16/11}
+  .lap{width:84%}
+  .lap-code pre{font-size:9px;line-height:1.6}
+  .lap-tabs{font-size:9px}
+  .lap-url{font-size:8px}
+  .s-hero em{font-size:9px}
+  .s-btn{font-size:8px}
+  .devcard{padding-top:26px}
+  .lap-status{top:8px;right:10px;left:auto;bottom:auto;transform:none;font-size:10.5px;padding:3px 10px}
+  .duo-cta .btn{min-height:44px}
+
+  /* AUTRES SITES EN LIGNE : 2 colonnes */
+  .slist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .srow a{padding:12px 0;min-height:44px}
+  .srow b{font-size:1rem;line-height:1.2}
+  .srow span{font-size:12.5px;line-height:1.35}
+  .srow a:hover b{transform:none}
+
+  /* MÉTHODE et FAQ : un peu plus serrées */
+  .stp{padding-bottom:22px}
+  .faq summary{padding:14px 0;min-height:44px}
+
+  /* FORMULAIRE plus compact */
+  .panel{padding:18px 16px;border-radius:20px}
+  .q{margin-bottom:16px}
+  .ql{font-size:15.5px;margin-bottom:9px}
+  .opts{gap:6px}
+  .opt span{min-height:44px;padding:10px 14px;font-size:14.5px}
+  .field{padding:12px 14px}
+  textarea.field{min-height:72px}
+  .row2{gap:16px}
+  .direct{padding:18px}
+  .direct .btn{min-height:44px}
+}
+
+/* très petits écrans */
+@media(max-width:380px){
+  .logos{gap:6px}
+  .lg.miss .nm{font-size:12px}
+  .slist{column-gap:12px}
+  .srow b{font-size:.95rem}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -1142,7 +1274,7 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();burger.focus()}});
 const mbar=$('#mbar');
-new IntersectionObserver(es=>es.forEach(e=>mbar.classList.toggle('off',e.isIntersecting)),{threshold:0,rootMargin:'0px 0px -30% 0px'}).observe($('#projet'));
+new IntersectionObserver(es=>es.forEach(e=>mbar.classList.toggle('off',e.isIntersecting)),{threshold:0}).observe($('#projet'));
 
 /* ── VIDÉOS : pause hors écran ; sur écran tactile, image + lecture au toucher ── */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
