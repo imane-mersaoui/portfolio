@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lab — Flux+ (concept) · Atelier Duo</title>
+<meta name="description" content="Flux+ : concept de page d'accueil de streaming, codé et cliquable par Atelier Duo. Projet d'exploration, contenus fictifs."/>
+<meta name="theme-color" content="#151311"/>
+<meta name="robots" content="noindex"/>
+<style>
+@font-face{font-family:'Geist';src:url('assets/fonts/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--noir:#151311;--noir2:#2A2622;--accent:#B8D8A0;--accent-fonce:#5F8350;--clair:#F3F2EF;--sable2:#E7E4DE;--encre:#151311;--encre2:#5E5852;--line:rgba(21,19,17,.14);
+--pad:clamp(18px,4.5vw,64px);--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;--ease:cubic-bezier(.65,0,.15,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;background:var(--sable2);color:var(--encre);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;border:0;cursor:pointer;padding:13px 22px;border-radius:999px;text-decoration:none;transition:background .25s,transform .35s var(--spring)}
+.btn:hover{transform:translateY(-2px)}
+.btn-encre{background:var(--encre);color:#fff}.btn-contour{box-shadow:inset 0 0 0 1.5px var(--encre)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.lab-head{padding-top:clamp(30px,6vw,70px);padding-bottom:28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.lab-head h1{font-size:clamp(2.4rem,6vw,5.4rem);font-weight:600;letter-spacing:-.05em;line-height:.95;display:flex;flex-wrap:wrap;align-items:center;gap:.25em}
+.badge{font-size:.28em;letter-spacing:0;font-weight:650;padding:.35em .8em;border-radius:999px;background:var(--accent);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.lab-head p{color:var(--encre2);max-width:30em}
+.lab-head p b{color:var(--encre)}
+@media(max-width:820px){.lab-head{grid-template-columns:1fr}}
+.cta-end{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 0 70px}
+.demo{background:var(--sable2);overflow:hidden;padding:24px 0 clamp(60px,8vw,110px)}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);position:relative}
+.seg button{position:relative;z-index:1;border:0;background:transparent;color:var(--encre2);font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg .knob{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--noir);transition:transform .5s var(--spring),width .5s var(--spring)}
+.demo-bar small{font-size:14px;color:var(--encre2)}
+.stage{display:flex;justify-content:center;perspective:1600px}
+.device{--t:0;width:100%;max-width:1200px;border-radius:16px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(21,19,17,.6);transition:max-width .7s var(--ease);background:#07070c;
+  transform:rotateX(calc(32deg*var(--t))) scale(calc(1 - .12*var(--t))) translateY(calc(40px*var(--t)));transform-origin:50% 0}
+.device.tab{max-width:768px}.device.mob{max-width:390px;border-radius:36px;border:9px solid #0b0b12}
+.device .bbar{background:#15151d;border-color:#22222d}
+.device .bbar i{background:#2b2b38}
+.device .bbar span{background:#22222d;color:#8b8ba0}
+.device.mob .bbar{display:none}
+.fx-scroll{height:620px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.fx{--fx-acc:#7C5CFF;--fx-acc2:#00E0B8;font-family:var(--sans);color:#ECECF5;background:#07070c;container-type:inline-size}
+.fx-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;padding:14px 22px;background:linear-gradient(#07070c,rgba(7,7,12,.6));backdrop-filter:blur(8px)}
+.fx-logo{font-weight:600;font-size:22px;letter-spacing:-.04em}
+.fx-logo span{background:linear-gradient(90deg,var(--fx-acc),var(--fx-acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-links{display:flex;gap:16px;font-size:13px;color:#9b9bb0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.fx-links a{text-decoration:none;cursor:pointer}.fx-links a.on{color:#fff}
+.fx-sp{flex:1}
+.fx-search{width:34px;height:34px;border-radius:50%;background:#1a1a24;display:grid;place-items:center;font-size:14px}
+.fx-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FF4D1C,#7C5CFF)}
+.fx-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;padding:32px 22px;overflow:hidden}
+.fx-hero-bg{position:absolute;inset:0;transition:background 1s}
+.fx-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#07070c 6%,transparent 60%),linear-gradient(90deg,rgba(7,7,12,.85),transparent 70%)}
+.fx-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(30px,-20px) scale(1.1)}}
+.fx-hero-c{position:relative;max-width:520px}
+.fx-badge{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-family:var(--mono);padding:5px 10px;border-radius:100px;background:rgba(255,255,255,.1);margin-bottom:14px}
+.fx-badge b{width:7px;height:7px;border-radius:50%;background:#ff3b5c}
+.fx-hero h3{font-size:clamp(2rem,6cqw,3.6rem);line-height:.95;letter-spacing:-.04em;margin-bottom:12px}
+.fx-hero p{color:#b5b5c8;font-size:14px;line-height:1.6;margin-bottom:18px}
+.fx-meta{display:flex;gap:10px;font-size:12px;color:#9b9bb0;margin-bottom:18px;flex-wrap:wrap}
+.fx-btns{display:flex;gap:10px;flex-wrap:wrap}
+.fx-btn{border:none;cursor:pointer;font-weight:700;font-size:14px;padding:12px 20px;border-radius:12px;background:#fff;color:#07070c}
+.fx-btn.alt{background:rgba(255,255,255,.12);color:#fff}
+.fx-dots{position:absolute;right:22px;bottom:32px;display:flex;gap:6px}
+.fx-dots i{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);cursor:pointer}
+.fx-dots i.on{background:#fff;width:36px}
+.fx-row{padding:8px 22px 22px}
+.fx-row h5{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between}
+.fx-row h5 small{font-weight:400;color:#7c7c92;font-size:12px}
+.fx-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.fx-card{aspect-ratio:2/3;border-radius:12px;position:relative;overflow:hidden;cursor:pointer;transition:transform .3s}
+.fx-card:hover{transform:translateY(-4px) scale(1.02)}
+.fx-card .g{position:absolute;inset:0}
+.fx-card span{position:absolute;left:10px;right:10px;bottom:10px;font-weight:600;font-size:15px;line-height:1.05;letter-spacing:-.02em}
+.fx-card em{position:absolute;top:8px;left:8px;font-style:normal;font-family:var(--mono);font-size:9px;padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.5)}
+.fx-wide .fx-rail{grid-auto-columns:minmax(220px,1fr)}
+.fx-wide .fx-card{aspect-ratio:16/10}
+.fx-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--fx-acc2)}
+.fx-radio{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fx-st{background:#13131b;border:1px solid #22222d;border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.fx-st:hover,.fx-st.on{border-color:var(--fx-acc)}
+.fx-st i{width:38px;height:38px;border-radius:10px;flex:none}
+.fx-st b{font-size:13px;display:block}.fx-st small{font-size:11px;color:#7c7c92}
+.fx-eq{display:flex;gap:2px;align-items:flex-end;height:14px;margin-left:auto}
+.fx-eq s{width:3px;background:var(--fx-acc2);animation:eq .8s ease-in-out infinite;text-decoration:none}
+.fx-eq s:nth-child(2){animation-delay:.2s}.fx-eq s:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.fx-st:not(.on) .fx-eq{visibility:hidden}
+.fx-foot{padding:26px 22px 40px;color:#5d5d70;font-size:12px;border-top:1px solid #1a1a24;margin-top:10px}
+@container (max-width:560px){.fx-nav{flex-wrap:wrap;row-gap:10px}.fx-links{order:5;width:100%;gap:8px}.fx-links a{padding:6px 12px;border-radius:100px;background:#1a1a24}.fx-links a.on{background:#fff;color:#07070c}.fx-hero{min-height:480px}.fx-dots{display:none}}
+
+.demo-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.demo-notes b{display:block;margin-bottom:4px;}
+.demo-notes p{font-size:15px;color:var(--encre2)}
+@media(max-width:760px){.demo-notes{grid-template-columns:1fr;gap:18px}.fx-scroll{height:560px}}
+.bbar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid}
+.bbar i{width:9px;height:9px;border-radius:50%}
+.bbar span{margin-left:10px;font-size:12px;padding:3px 10px;border-radius:6px}
+/* mobile : pas de zone qui défile dans une page qui défile */
+@media(max-width:760px){.fx-scroll{height:auto;overflow:visible}.device,.device.tab,.device.mob{max-width:100%;border-radius:16px;border:0}.demo-bar .seg{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <a href="index.html" class="logo" aria-label="Atelier Duo, retour à l'accueil"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="15" r="9" fill="currentColor"/><circle cx="19" cy="15" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Atelier Duo</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="index.html#sites" class="btn btn-contour">← Retour aux réalisations</a><a href="index.html#projet" class="btn btn-encre">Démarrer un projet</a></div>
+</div>
+<main>
+<div class="wrap lab-head">
+  <h1 id="labTitle">Flux+ <span class="badge">Concept</span></h1>
+  <p><b>Projet d'exploration, pas un client.</b> Une page d'accueil de streaming codée et cliquable, pour montrer ce qu'on sait construire&nbsp;: carrousel, filtres, radio et mise en page responsive. Les contenus sont fictifs.</p>
+</div>
+<section class="demo" id="demo" aria-labelledby="labTitle">
+  <div class="wrap">
+    <div class="demo-bar">
+      <div class="seg" id="devSeg" role="group" aria-label="Taille d'écran">
+        <span class="knob" aria-hidden="true"></span>
+        <button aria-pressed="true" data-d="">Ordinateur</button><button aria-pressed="false" data-d="tab">Tablette</button><button aria-pressed="false" data-d="mob">Mobile</button>
+      </div>
+      <small>HTML, CSS et JavaScript, sans framework</small>
+    </div>
+    <div class="stage">
+      <div class="device" id="device">
+        <div class="bbar"><i></i><i></i><i></i><span>https://fluxplus.app</span></div>
+        <div class="fx-scroll">
+          <div class="fx" id="fx">
+            <div class="fx-nav">
+              <div class="fx-logo">flux<span>+</span></div>
+              <div class="fx-links" id="fxTabs">
+                <a class="on" data-t="all">Accueil</a><a data-t="serie">Séries</a><a data-t="film">Films</a><a data-t="live">En direct</a><a data-t="radio">Radio</a>
+              </div>
+              <div class="fx-sp"></div>
+              <div class="fx-search">⌕</div><div class="fx-av"></div>
+            </div>
+            <div class="fx-hero">
+              <div class="fx-hero-bg" id="fxBg"></div>
+              <div class="fx-hero-c">
+                <span class="fx-badge"><b></b><span id="fxBadge">EN DIRECT</span></span>
+                <h3 id="fxTitle">Les Nuits d'Alger</h3>
+                <div class="fx-meta" id="fxMeta"></div>
+                <p id="fxDesc"></p>
+                <div class="fx-btns"><button class="fx-btn">▶ Regarder</button><button class="fx-btn alt">+ Ma liste</button></div>
+              </div>
+              <div class="fx-dots" id="fxDots"></div>
+            </div>
+            <div id="fxRows"></div>
+            <div class="fx-foot">© 2026 Flux+. Concept de page d'accueil réalisé par Atelier Duo. Les contenus sont fictifs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-notes">
+      <div><b>Carrousel automatique</b><p>Le bandeau change toutes les 6 secondes, avec navigation par points.</p></div>
+      <div><b>Filtres instantanés</b><p>Les onglets filtrent le contenu sans recharger la page, comme dans une app.</p></div>
+      <div><b>Responsive natif</b><p>La mise en page s'adapte à la largeur réelle de l'écran. Testez les trois formats.</p></div>
+    </div>
+  </div>
+</section>
+<div class="cta-end"><a href="index.html#sites" class="btn btn-contour">Voir les vrais sites en ligne</a><a href="index.html#projet" class="btn btn-encre">Démarrer un projet</a></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const device=$('#device');
+const seg=$('#devSeg'),knob=seg.querySelector('.knob');
+const moveKnob=b=>{knob.style.width=b.offsetWidth+'px';knob.style.transform=`translateX(${b.offsetLeft}px)`};
+$$('#devSeg button').forEach(b=>b.onclick=()=>{$$('#devSeg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');moveKnob(b);device.className='device '+b.dataset.d});
+moveKnob(seg.querySelector('[aria-pressed="true"]'));addEventListener('resize',()=>moveKnob(seg.querySelector('[aria-pressed="true"]')));
+const G=(a,b,c)=>`radial-gradient(circle at 30% 20%,${c||'rgba(255,255,255,.35)'},transparent 40%),linear-gradient(150deg,${a},${b})`;
+const FEAT=[
+ {t:"Les Nuits d'Alger",m:['2026','Série','Saison 2','16+'],d:"Une ville, mille histoires. Entre la Casbah et le front de mer, cinq destins se croisent le temps d'un été brûlant.",b:'EN DIRECT · 12,4k spectateurs',o:['#7C5CFF','#FF4D1C']},
+ {t:'Sahara Signal',m:['2025','Film','1h52','Thriller'],d:"Une ingénieure capte un signal impossible au cœur du désert. Le temps est compté avant que d'autres ne le trouvent.",b:'NOUVEAU · Exclusivité Flux+',o:['#00E0B8','#3B5BFF']},
+ {t:'Derby Live',m:['Ce soir','21:00','Sport','HD'],d:"Le grand classique en direct avec commentaires, statistiques en temps réel et replay instantané.",b:'EN DIRECT · 48,9k spectateurs',o:['#FF3B5C','#FFB800']},
+];
+const ITEMS=[
+ {t:'Les Nuits d\'Alger',k:'serie',g:['#2b1055','#7597de'],e:'S2'},{t:'Sahara Signal',k:'film',g:['#f7971e','#8e2de2'],e:'4K'},
+ {t:'Médina',k:'serie',g:['#0f2027','#2c7744'],e:'NEW'},{t:'Derby Live',k:'live',g:['#c31432','#240b36'],e:'LIVE'},
+ {t:'Le Dernier Port',k:'film',g:['#1e3c72','#2a5298'],e:'HD'},{t:'Cuisine du Bled',k:'serie',g:['#ee9ca7','#c94b4b'],e:'S1'},
+ {t:'JT 20h',k:'live',g:['#232526','#5b6a7a'],e:'LIVE'},{t:'Atlas',k:'film',g:['#614385','#516395'],e:'4K'},
+ {t:'Tech Talk DZ',k:'live',g:['#00b09b','#3a1c71'],e:'LIVE'},{t:'Kasbah Blues',k:'serie',g:['#ff6e7f','#3d1f5c'],e:'NEW'},
+ {t:'Horizon',k:'film',g:['#11998e','#0b3d2e'],e:'HD'},{t:'Concert Raï',k:'live',g:['#fc4a1a','#4a0d4f'],e:'LIVE'},
+];
+const RADIO=[['Flux Radio','Hits non-stop','#7C5CFF'],['Raï Classics','Les légendes','#FF4D1C'],['Chill Lo-Fi','Pour travailler','#00E0B8'],['Talk Info','Actualités 24/7','#FFB800'],['Andalou','Musique traditionnelle','#3B5BFF'],['Sport FM','Matchs en direct','#FF3B5C']];
+let fi=0,fTimer;
+const dots=$('#fxDots');FEAT.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>{feat(i);restart()};dots.appendChild(d)});
+function feat(i){fi=i;const f=FEAT[i];$('#fxTitle').textContent=f.t;$('#fxDesc').textContent=f.d;$('#fxBadge').textContent=f.b;
+ $('#fxMeta').innerHTML=f.m.map((x,j)=>(j?'<span>·</span>':'')+`<span>${x}</span>`).join('');
+ $('#fxBg').innerHTML=`<span class="fx-orb" style="width:340px;height:340px;right:-40px;top:-60px;background:${f.o[0]}"></span><span class="fx-orb" style="width:260px;height:260px;right:220px;top:120px;background:${f.o[1]};animation-delay:-4s"></span>`;
+ $('#fxBg').style.background=`linear-gradient(120deg,#07070c 30%,${f.o[0]}33)`;
+ $$('#fxDots i').forEach((d,j)=>d.classList.toggle('on',j===i));}
+function restart(){clearInterval(fTimer);if(!RM)fTimer=setInterval(()=>feat((fi+1)%FEAT.length),6000)}
+const card=(x,wide)=>`<div class="fx-card"><div class="g" style="background:${G(x.g[0],x.g[1])}"></div><em>${x.e}</em><span>${x.t}</span>${wide?`<i class="fx-prog" style="width:${20+Math.round(Math.random()*70)}%"></i>`:''}</div>`;
+const radio=r=>`<div class="fx-st"><i style="background:linear-gradient(135deg,${r[2]},#07070c)"></i><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="fx-eq"><s></s><s></s><s></s></span></div>`;
+function rows(tab){
+ const R=$('#fxRows');let h='';const sel=tab==='all'?ITEMS:ITEMS.filter(x=>x.k===tab);
+ if(tab==='all'){
+  h+=`<div class="fx-row fx-wide"><h5>Reprendre la lecture <small>3 en cours</small></h5><div class="fx-rail">${ITEMS.slice(0,4).map(x=>card(x,1)).join('')}</div></div>`;
+  h+=`<div class="fx-row"><h5>Tendances en Algérie <small>Voir tout</small></h5><div class="fx-rail">${[...ITEMS].reverse().map(x=>card(x)).join('')}</div></div>`;
+  h+=`<div class="fx-row"><h5>Radios en direct <small>${RADIO.length} stations</small></h5><div class="fx-radio">${RADIO.map(radio).join('')}</div></div>`;
+ }else if(tab==='radio'){
+  h+=`<div class="fx-row"><h5>Toutes les radios <small>Cliquez pour écouter</small></h5><div class="fx-radio">${RADIO.map(radio).join('')}</div></div>`;
+ }else{
+  h+=`<div class="fx-row"><h5>${{serie:'Séries',film:'Films',live:'En direct maintenant'}[tab]} <small>${sel.length} titres</small></h5><div class="fx-rail">${sel.map(x=>card(x,tab==='live')).join('')}</div></div>`;
+ }
+ R.innerHTML=h;
+ $$('.fx-st').forEach(s=>s.onclick=()=>{const on=s.classList.contains('on');$$('.fx-st').forEach(x=>x.classList.remove('on'));if(!on)s.classList.add('on')});
+}
+$$('#fxTabs a').forEach(a=>a.onclick=()=>{$$('#fxTabs a').forEach(x=>x.classList.remove('on'));a.classList.add('on');rows(a.dataset.t)});
+feat(0);restart();rows('all');
+
+
+</script>
+</body>
+</html>
