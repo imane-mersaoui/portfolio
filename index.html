@@ -655,6 +655,19 @@ footer{margin-top:clamp(56px,6vw,90px);border-top:1px solid rgba(255,255,255,.18
   .cs-txt dd{font-size:14.5px}
   .cs-txt .btn{min-height:44px}
 
+  /* études de cas plus compactes : seule la « Réponse » reste, sur 3 lignes maximum */
+  #sites .sec-head p{display:none}
+  .cs-media img,.cs-media video,.feat-list .cs:not(:first-child) .cs-media img{aspect-ratio:16/9}
+  .cs-media .bar{padding:7px 10px}
+  .feat-list .cs,.feat-list .cs:not(:first-child){gap:10px}
+  .cs-txt .tag{font-size:12px}
+  .cs-txt h3,.feat-list .cs:not(:first-child) h3{font-size:1.3rem;margin:2px 0 8px}
+  .cs-txt dl,.feat-list .cs:not(:first-child) dl{display:block;border-top:0;padding-top:0;margin-bottom:12px}
+  .cs-txt dt,.cs-txt dd:first-of-type{display:none}
+  .cs-txt dd,.feat-list .cs:not(:first-child) dd{margin:0;font-size:14px;line-height:1.45;color:var(--encre2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cs-txt .btn{padding:11px 18px;font-size:14px}
+  .feat-list .cs .cs-txt dl dd:first-of-type{display:none}
+
   /* applications */
   .apps-wrap{margin-top:40px}
   .acard .pinfo h3{font-size:1.05rem}
